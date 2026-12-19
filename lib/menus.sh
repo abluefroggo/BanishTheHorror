@@ -16,11 +16,42 @@ draw_menu(){
     elif [ $choice -eq 3 ]; then
         time_lim=15
         max_sanity=3
-        difficult="Madman"
+        difficulty="Madman"
     else
         echo "Invalid choice. Defaulting to Cultist."
-        time_lim=45
-        max_sanity=7
-        difficult="Cultist"
+        time_lim=30
+        max_sanity=5
+        difficulty="Cultist"
     fi
+}
+draw_leaderboard(){
+    local file="$DIR/data/highscores.txt"
+    if [[ ! -f "$file" ]]; then
+        echo "No scores yet"
+        return
+    fi
+
+    declare -a lblines=()
+
+    while IFS= read -r line || [[ -n "$line" ]]; do
+        lblines+=("$line")
+    done < "$file"
+    clear
+    echo -e "\033[32m================================================="
+    for line in "${lblines[@]}"; do
+        temp="${line#Name: }"
+        lbname="${temp%% Sealed:*}"
+
+        temp="${line#*Sealed: }"
+        lbsealed="${temp%% on *}"
+
+        temp="${line#*on }"
+        date="${temp%% Difficulty:*}"
+
+        lbdifficulty="${line##*Difficulty: }"
+
+        echo -e "||$lbname||$lbsealed||$date||$lbdifficulty||"
+    done
+    echo -e "=================================================\033[0m"
+
 }

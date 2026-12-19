@@ -65,7 +65,7 @@ for chant in "${chants[@]}"; do
         echo -e "\n\n [MADNESS] Your tounge freezes. The entity steps through..."
         echo "Seals bound: $sealed / $total"
         sleep 5
-        exit 1
+        break
     fi
 
     sleep 1
@@ -77,5 +77,12 @@ if [ -s "$DIR/data/highscores.txt" ]; then
     echo "Latest record: $(tail -n 1 "$DIR/data/highscores.txt")"
 fi
 save "$sealed" "$total"
+clear
+
+echo "calling lb"
+read -rp "press ent"
+draw_leaderboard
+echo "returned lb"
+read -rp "press ent"
 sleep 10
 echo ""
