@@ -63,8 +63,7 @@ for chant in "${chants[@]}"; do
     if [ $current_sanity -le 0 ]; then
         echo ""
         echo -e "\n\n [MADNESS] Your tounge freezes. The entity steps through..."
-        echo "Seals bound: $sealed / $total"
-        sleep 5
+        echo "Seals bound: $sealed / $total" 
         break
     fi
 
@@ -79,10 +78,8 @@ fi
 save "$sealed" "$total"
 clear
 
-echo "calling lb"
-read -rp "press ent"
 draw_leaderboard
-echo "returned lb"
-read -rp "press ent"
-sleep 10
+
+read -rp "ENTER to continue"
+sleep 5
 echo ""

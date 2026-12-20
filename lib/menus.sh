@@ -26,6 +26,7 @@ draw_menu(){
 }
 draw_leaderboard(){
     local file="$DIR/data/highscores.txt"
+    local esc=$'\033'
     if [[ ! -f "$file" ]]; then
         echo "No scores yet"
         return
@@ -37,7 +38,10 @@ draw_leaderboard(){
         lblines+=("$line")
     done < "$file"
     clear
-    echo -e "\033[32m================================================="
+    echo "LEADERBOARD"
+    echo -e "======================================================================"
+    printf "| %-15s | %8s | %-20s | %14s |\n" \ "NAME" "SEALED" "DATE" "DIFFICULTY"
+    echo "----------------------------------------------------------------------"
     for line in "${lblines[@]}"; do
         temp="${line#Name: }"
         lbname="${temp%% Sealed:*}"
@@ -49,9 +53,14 @@ draw_leaderboard(){
         date="${temp%% Difficulty:*}"
 
         lbdifficulty="${line##*Difficulty: }"
-
-        echo -e "||$lbname||$lbsealed||$date||$lbdifficulty||"
+        lbdifficulty_pad=$(printf "%14s" "$lbdifficulty")
+        case "$lbdifficulty" in
+            Apprentice) lbdifficulty="${esc}[32m$lbdifficulty_pad${esc}[0m" ;;
+            Cultist) lbdifficulty="${esc}[33m$lbdifficulty_pad${esc}[0m" ;;
+            Madman) lbdifficulty="${esc}[31m$lbdifficulty_pad${esc}[0m" ;;
+        esac
+        printf "| %-15s | %8s | %-20s | %s |\n" \ "$lbname" "$lbsealed" "$date" "$lbdifficulty"
     done
-    echo -e "=================================================\033[0m"
+    echo -e "======================================================================"
 
 }

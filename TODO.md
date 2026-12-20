@@ -17,4 +17,4 @@
 - [ ] have prompts feel more urgent as sanity gets lower  
 - [ ] rank/title  
 - [ ] flags
-- [ ] add local leaderboard to game
+- [x] add local leaderboard to game
