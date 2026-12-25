@@ -29,6 +29,7 @@ sealed=0
 total=${#chants[@]}
 errors=0
 total_characters=0
+remaining=0
 
 for chant in "${chants[@]}"; do
 

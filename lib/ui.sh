@@ -35,7 +35,7 @@ draw_hud(){
     elif [ $current_sanity -le $(( max_sanity / 2 )) ]; then
         echo -en "\033[33m"
     fi
-    echo -e "[${sanity_bar}]\033[0m (${time_lim}s REMAIN)"
+    echo -e "[${sanity_bar}]\033[0m (${remaining}s REMAIN)"
 
     accuracy=100
     if [ $total_chars -gt 0 ]; then
@@ -53,7 +53,8 @@ update_hud(){
     local total_chars=$2
     local errs=$3
     local spoken=$4
-    tput cup 9 0
+    tput cup 8 19
+    echo -e "(${remaining} s REMAIN)"
     tput el
     accuracy=100
     if [ $total_chars -gt 0 ]; then
