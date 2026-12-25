@@ -6,11 +6,16 @@ Hi this is my CLI game **Banish The Horror** which I made for the Hack Club ysws
 
 > **Note:** Built and tested on macOS (Bash 3.2.57). Please open an issue if you run into any Linux/WSL compatibility quirks! Should work on any macOS or Linux terminal out of the box tho. :p
 
-It is an eldritch themed speed typing game written entirely in Bash. Type the incantations before the timer runs out, or lose your sanity as the horror creeps through...  
+An eldritch themed speed typing game written entirely in Bash. Type the incantations before the timer runs out, or lose your sanity as the horror creeps through... (lowk hot)  
+
+ /|
+(` - 7
+ |   \ m <-- thats supposed to be a cat but im bad at ascii art
+ u__u_)/
 
 ## How to play
-* Type the incantations: match the prompts accurately before the countdown hits zero
-* Watch your sanity: mistypes and slow banishments lets the horror creep closer
+* So basically theres this thing with a lot of buttons called a keyboard you type on that to play the game
+* Sanity bar, mistypes and slow typing lets the horror creep closer
 * Controls: type directly into your terminal, press `Ctrl+C` at any time to exit.
 
 ## Getting Started
