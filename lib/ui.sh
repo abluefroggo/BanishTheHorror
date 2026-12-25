@@ -41,8 +41,24 @@ draw_hud(){
     if [ $total_chars -gt 0 ]; then
         accuracy=$(( 100 - (errs * 100 / total_chars) ))
     fi
-
+    
+    tput el
     echo -e "Accuracy: ${accuracy}% Time Limit: ${time_lim}"
     tput el
     echo -ne "SPEAK INCANTATION > "
+}
+
+update_hud(){
+    local time_lim=$1
+    local total_chars=$2
+    local errs=$3
+    local spoken=$4
+    tput cup 9 0
+    tput el
+    accuracy=100
+    if [ $total_chars -gt 0 ]; then
+        accuracy=$(( 100 - (errs * 100 / total_chars) ))
+    fi
+    echo -e "Accuracy: ${accuracy} % Time Limit: ${time_lim}"
+    tput cup 10 $((20 + ${#spoken})) 
 }

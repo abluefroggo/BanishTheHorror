@@ -13,13 +13,13 @@ run_round(){
             timed_out=1
             break
         fi
-        read -t "$remaining" -rs -n 1 char
+        read -t 1 -rs -n 1 char
         status=$?
         if [ $status -ne 0 ]; then
-            timed_out=1
-            break
+            update_hud "$time_lim" "$total_characters" "$errors" "$spoken"
+            continue
         fi
-        if [ -z "$char" ] || [[ "$char" == $'\r' || "$char" == $'\n' ]]; then
+        if [ $status -eq 0 ] && [[ -z "$char" || "$char" == $'\r' || "$char" == $'\n' ]]; then
             break
         elif [[ "$char" == $'\x7f' || "$char" == $'\x08' ]]; then
             if [ $i -gt 0 ]; then
