@@ -5,8 +5,15 @@ run_round(){
     timed_out=0
     spoken=""
     i=0
+    local deadline=$(( $(date +%s) + time_lim ))
+    remaining=$(( deadline - $(date +%s) ))
     while [ $i  -lt ${#incantation} ]; do
-        read -t "$time_lim" -rs -n 1 char
+        remaining=$(( deadline - $(date +%s) ))
+        if [ $remaining -lt 0 ]; then
+            timed_out=1
+            break
+        fi
+        read -t "$remaining" -rs -n 1 char
         status=$?
         if [ $status -ne 0 ]; then
             timed_out=1

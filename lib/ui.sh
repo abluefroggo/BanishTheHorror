@@ -42,7 +42,7 @@ draw_hud(){
         accuracy=$(( 100 - (errs * 100 / total_chars) ))
     fi
 
-    echo -e "Accuracy: ${accuracy}% "
+    echo -e "Accuracy: ${accuracy}% Time Limit: ${time_lim}"
     tput el
     echo -ne "SPEAK INCANTATION > "
 }

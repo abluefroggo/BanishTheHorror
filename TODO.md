@@ -6,7 +6,7 @@
 - [ ] better input loop  
 - [ ] procedural word generator  
 - [ ] bosses  
-- [ ] save files  
+- [x] save files  
 - [ ] installer scripts  
 - [ ] polish readme  
 - [ ] animated art  

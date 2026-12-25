@@ -23,8 +23,7 @@ chants=(
     "Loadlondnquiry-MarixSateSenorBehead"
     "ParsonMasterPesterFesterPlague"
 )
-time_lim=30
-max_sanity=5
+
 current_sanity=$max_sanity
 sealed=0
 total=${#chants[@]}

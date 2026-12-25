@@ -5,24 +5,12 @@ draw_menu(){
     echo -e "[2] \033[33mCultist\033[0m: 5 sanity, 30s time"
     echo -e "[3] \033[31mMadman\033[0m: 3 sanity, 15s time"
     read -rp "> " choice
-    if [ $choice -eq 1 ]; then
-        time_lim=45
-        max_sanity=7
-        difficulty="Apprentice"
-    elif [ $choice -eq 2 ]; then
-        time_lim=30
-        max_sanity=5
-        difficulty="Cultist"
-    elif [ $choice -eq 3 ]; then
-        time_lim=15
-        max_sanity=3
-        difficulty="Madman"
-    else
-        echo "Invalid choice. Defaulting to Cultist."
-        time_lim=30
-        max_sanity=5
-        difficulty="Cultist"
-    fi
+    case "$choice" in
+        "1") time_lim=45; max_sanity=7; difficulty="Apprentice" ;;
+        "2") time_lim=30; max_sanity=5; difficulty="Cultist" ;;
+        "3") time_lim=15; max_sanity=3; difficulty="Madman" ;;
+        *) echo "Invalid choice. Defaulting to Cultist."; time_lim=30; max_sanity=5; difficulty="Cultist" ;;
+    esac
 }
 draw_leaderboard(){
     local file="$DIR/data/highscores.txt"
